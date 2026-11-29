@@ -104,10 +104,10 @@ func TestCheckUnsavedItem(t *testing.T) {
 
 	// Validated as for creating an item.
 	for js, field := range map[string]string{
-		`{"type":"reading","problem":{}}`: "type",
-		`{"testCases":[]}`:                "problem",
-		`{"problem":null}`:                "problem",
-		`{"problem":{"timeLimitMs":5}}`:   "problem.timeLimitMs",
+		`{"type":"reading","problem":{}}`:                              "type",
+		`{"testCases":[]}`:                                             "problem",
+		`{"problem":null}`:                                             "problem",
+		`{"problem":{"timeLimitMs":5}}`:                                "problem.timeLimitMs",
 		`{"problem":{"harness":{"python":{"prefix":"","suffix":""}}}}`: "problem.harness",
 		`{"problem":{},"testCases":[{"stdin":"1"}]}`:                   "testCases.0.expectedStdout",
 	} {
