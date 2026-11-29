@@ -1,0 +1,8 @@
+{
+  "id": "python",
+  "name": "Python",
+  "version": "3.13",
+  "sourceFile": "main.py",
+  "run": {"memoryOverheadMb": 16, "processes": 1},
+  "env": {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1"}
+}

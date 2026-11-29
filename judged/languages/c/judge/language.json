@@ -1,0 +1,9 @@
+{
+  "id": "c",
+  "name": "C",
+  "version": "GCC 14.2",
+  "sourceFile": "main.c",
+  "compile": {"timeLimitMs": 15000, "memoryLimitMb": 512, "processes": 16},
+  "run": {"memoryOverheadMb": 8, "processes": 1},
+  "env": {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8"}
+}

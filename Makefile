@@ -176,6 +176,10 @@ check: lint test test-postgres web-test ## Lint and test everything (the Go test
 
 ## ---- Docker ----------------------------------------------------------------
 
+.PHONY: judged-image
+judged-image: ## Build the image of judged, the judge engine, with its languages
+	cd judged && docker buildx bake --load
+
 .PHONY: image
 image: ## Build the Docker image (UI + server) from this checkout
 	$(COMPOSE) build --build-arg VERSION=$(VERSION) app

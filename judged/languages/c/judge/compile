@@ -1,0 +1,2 @@
+#!/bin/sh
+exec gcc -std=c17 -O2 -pipe -o main main.c -lm

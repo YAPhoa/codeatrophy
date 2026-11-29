@@ -1,0 +1,18 @@
+{
+  "id": "go",
+  "name": "Go",
+  "version": "1.27",
+  "sourceFile": "main.go",
+  "compile": {"timeLimitMs": 30000, "memoryLimitMb": 1024, "processes": 64},
+  "run": {"memoryOverheadMb": 16, "processes": 16},
+  "env": {
+    "PATH": "/usr/local/go/bin:/usr/bin:/bin",
+    "GOROOT": "/usr/local/go",
+    "GOCACHE": "/tmp/gocache",
+    "GOPATH": "/tmp/gopath",
+    "GOFLAGS": "-trimpath",
+    "GOTOOLCHAIN": "local",
+    "GO111MODULE": "off",
+    "CGO_ENABLED": "0"
+  }
+}

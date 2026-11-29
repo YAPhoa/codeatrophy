@@ -1,0 +1,3 @@
+#!/bin/sh
+# The prebuilt standard library is copied to the writable cache first.
+cp -R /judge/gocache /tmp/gocache && exec go build -o main main.go
