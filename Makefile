@@ -82,8 +82,9 @@ run: build-server ## Run the server locally with data in ./data (judge engine: n
 	CODEATROPHY_DATA_DIR=./data ./$(BIN) serve
 
 .PHONY: test
-test: $(GO_PREREQ) ## Run the Go tests (on SQLite)
+test: $(GO_PREREQ) ## Run the Go tests (on SQLite), the judged module's too
 	$(GO) test ./...
+	$(GO) -C judged test ./...
 
 .PHONY: test-postgres
 test-postgres: $(GO_PREREQ) ## Run the Go tests on PostgreSQL, against a throwaway server in Docker
@@ -120,14 +121,15 @@ _test-race: $(GO_PREREQ)
 .PHONY: vet
 vet: $(GO_PREREQ) ## Run go vet
 	$(GO) vet ./...
+	$(GO) -C judged vet ./...
 
 .PHONY: fmt
 fmt: $(GO_PREREQ) ## Format Go code
-	$(GOFMT) -w cmd internal
+	$(GOFMT) -w cmd internal judged
 
 .PHONY: fmt-check
 fmt-check: $(GO_PREREQ) ## Fail if Go code is not formatted
-	@out="$$($(GOFMT) -l cmd internal)"; \
+	@out="$$($(GOFMT) -l cmd internal judged)"; \
 	if [ -n "$$out" ]; then echo "Not formatted:"; echo "$$out"; exit 1; fi
 
 .PHONY: tidy
