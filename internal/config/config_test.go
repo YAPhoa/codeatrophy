@@ -365,3 +365,14 @@ func TestSwitches(t *testing.T) {
 		}
 	}
 }
+
+func TestJudged(t *testing.T) {
+	c, err := LoadFrom(env(map[string]string{"CODEATROPHY_JUDGE_ENGINE": "judged", "CODEATROPHY_JUDGED_TOKEN": " t0ken "}))
+	if err != nil || c.Judge.Engine != "judged" || c.Judge.JudgedURL != "http://judged:8090" || c.Judge.JudgedToken != "t0ken" {
+		t.Errorf("parsed: %+v %v", c.Judge, err)
+	}
+	_, err = LoadFrom(env(map[string]string{"CODEATROPHY_JUDGE_ENGINE": "judged"}))
+	if err == nil || !strings.Contains(err.Error(), "CODEATROPHY_JUDGED_TOKEN") {
+		t.Errorf("without a token: %v", err)
+	}
+}

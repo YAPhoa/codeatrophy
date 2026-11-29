@@ -12,7 +12,9 @@ Everything is configured with environment variables, all documented in
 | `CODEATROPHY_BIND_ADDRESS` | `127.0.0.1` | Host address to publish on |
 | `CODEATROPHY_PUBLIC_URL` | unset | URL the instance is reached at, when not `localhost` |
 | `CODEATROPHY_ALLOWED_HOSTS` | unset | Extra host names or addresses the server answers to (see [Security](security.md)) |
-| `CODEATROPHY_JUDGE_ENGINE` | `judge0` in `.env.example` | `judge0` or `none` |
+| `CODEATROPHY_JUDGE_ENGINE` | `judge0` in `.env.example` | `judge0`, `judged` (Codeatrophy's own engine, see [judged](judge-engine.md)) or `none` |
+| `CODEATROPHY_JUDGED_URL` | `http://judged:8090` | judged's base URL, with `CODEATROPHY_JUDGE_ENGINE=judged` |
+| `CODEATROPHY_JUDGED_TOKEN` | unset | The bearer token judged was started with (`JUDGED_TOKEN`); required for judged |
 | `CODEATROPHY_SECRET_KEY` | generated | Key that encrypts stored API keys |
 | `CODEATROPHY_DATABASE_URL` | the Compose `db` service | PostgreSQL URL; empty for SQLite (see [Storage](storage.md)) |
 | `CODEATROPHY_POSTGRES_PASSWORD` | `codeatrophy-postgres` | Password of the Compose database; change it before the first start |

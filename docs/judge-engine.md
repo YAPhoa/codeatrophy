@@ -6,7 +6,8 @@ Go module, so it can move to a repository of its own without changes, and
 the app reaches it through `internal/judge/judged`, an implementation of
 `judge.Engine` like the Judge0 adapter. Judge0 stays available.
 
-Status: design, with a first skeleton (C, Python, Go).
+Status: a first version with C, Python and Go; the app can use it with
+`CODEATROPHY_JUDGE_ENGINE=judged`.
 
 ## Why
 

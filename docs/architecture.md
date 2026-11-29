@@ -321,8 +321,12 @@ Consequences of this split:
   the rest are reported as `internal_error`, never re-executed.
 
 The reference engine is [Judge0](https://github.com/judge0/judge0), run as
-additional containers in the Compose stack and reached over its REST API. The
-`none` engine disables execution; the UI then hides run/submit controls.
+additional containers in the Compose stack and reached over its REST API.
+`judged`, Codeatrophy's own engine in `judged/`, is the other: it runs every
+step in nsjail under cgroup v2 limits, compiles a program once for all its
+inputs, and takes each language from an image of its own (see
+[judged](judge-engine.md)). The `none` engine disables execution; the UI then
+hides run/submit controls.
 
 Judge0's sandbox (`isolate` 1.x) can only use control groups on hosts that
 still provide cgroup v1. Most current distributions are cgroup v2 only, so the

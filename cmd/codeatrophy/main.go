@@ -25,6 +25,7 @@ import (
 	"codeatrophy/internal/httpapi"
 	"codeatrophy/internal/judge"
 	"codeatrophy/internal/judge/judge0"
+	"codeatrophy/internal/judge/judged"
 	"codeatrophy/internal/mcpserver"
 	"codeatrophy/internal/secrets"
 	"codeatrophy/internal/store/dbopen"
@@ -115,7 +116,13 @@ func serve() error {
 	defer db.Close()
 
 	var engine judge.Engine
-	if cfg.Judge.Engine == "judge0" {
+	switch cfg.Judge.Engine {
+	case "judged":
+		engine, err = judged.New(judged.Config{URL: cfg.Judge.JudgedURL, Token: cfg.Judge.JudgedToken})
+		if err != nil {
+			return err
+		}
+	case "judge0":
 		engine, err = judge0.New(judge0.Config{
 			URL:               cfg.Judge.Judge0URL,
 			AuthToken:         cfg.Judge.Judge0AuthToken,

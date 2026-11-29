@@ -71,7 +71,7 @@ type Config struct {
 
 // JudgeConfig selects and configures the judge engine.
 type JudgeConfig struct {
-	Engine      string // "none" or "judge0"
+	Engine      string // "none", "judge0" or "judged"
 	Workers     int
 	Concurrency int
 
@@ -81,6 +81,9 @@ type JudgeConfig struct {
 	Judge0Cgroups           bool
 	Judge0MemoryAllowanceKb map[string]int
 	Judge0Timeout           time.Duration
+
+	JudgedURL   string
+	JudgedToken string
 }
 
 // AIConfig holds the environment's AI providers: each kind whose values are
@@ -273,9 +276,17 @@ func LoadFrom(getenv func(string) string) (Config, error) {
 		Judge0AuthzToken: strings.TrimSpace(getenv("CODEATROPHY_JUDGE0_AUTHZ_TOKEN")),
 		Judge0Cgroups:    getBool("CODEATROPHY_JUDGE0_CGROUPS", false),
 		Judge0Timeout:    getDur("CODEATROPHY_JUDGE0_TIMEOUT", 5*time.Minute),
+		JudgedURL:        get("CODEATROPHY_JUDGED_URL", "http://judged:8090"),
+		JudgedToken:      strings.TrimSpace(getenv("CODEATROPHY_JUDGED_TOKEN")),
 	}
-	if c.Judge.Engine != "none" && c.Judge.Engine != "judge0" {
-		errs = append(errs, fmt.Errorf("CODEATROPHY_JUDGE_ENGINE: must be none or judge0"))
+	switch c.Judge.Engine {
+	case "none", "judge0":
+	case "judged":
+		if c.Judge.JudgedToken == "" {
+			errs = append(errs, fmt.Errorf("CODEATROPHY_JUDGED_TOKEN: must be set when CODEATROPHY_JUDGE_ENGINE is judged"))
+		}
+	default:
+		errs = append(errs, fmt.Errorf("CODEATROPHY_JUDGE_ENGINE: must be none, judge0 or judged"))
 	}
 	if c.Judge.Workers < 1 || c.Judge.Concurrency < 1 {
 		errs = append(errs, fmt.Errorf("CODEATROPHY_JUDGE_WORKERS and CODEATROPHY_JUDGE_CONCURRENCY must be at least 1"))
