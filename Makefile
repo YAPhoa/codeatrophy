@@ -123,11 +123,11 @@ vet: $(GO_PREREQ) ## Run go vet
 
 .PHONY: fmt
 fmt: $(GO_PREREQ) ## Format Go code
-	$(GOFMT) -w cmd internal
+	$(GOFMT) -w cmd internal skills
 
 .PHONY: fmt-check
 fmt-check: $(GO_PREREQ) ## Fail if Go code is not formatted
-	@out="$$($(GOFMT) -l cmd internal)"; \
+	@out="$$($(GOFMT) -l cmd internal skills)"; \
 	if [ -n "$$out" ]; then echo "Not formatted:"; echo "$$out"; exit 1; fi
 
 .PHONY: tidy

@@ -22,6 +22,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 COPY cmd ./cmd
 COPY internal ./internal
+COPY skills ./skills
 COPY --from=web /web/dist/ ./internal/webui/dist/
 ARG VERSION=dev
 ARG TARGETOS TARGETARCH

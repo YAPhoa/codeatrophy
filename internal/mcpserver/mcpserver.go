@@ -330,8 +330,11 @@ func NewServer(opts Options) *mcp.Server {
 	if opts.Logger == nil {
 		opts.Logger = slog.New(slog.DiscardHandler)
 	}
+	// Setting capabilities replaces the SDK's default, which is logging.
+	caps := &mcp.ServerCapabilities{Logging: &mcp.LoggingCapabilities{}}
+	caps.AddExtension(SkillsExtension, nil)
 	s := mcp.NewServer(&mcp.Implementation{Name: "codeatrophy", Version: a.Version()},
-		&mcp.ServerOptions{Instructions: instructions, Logger: opts.Logger, InitializedHandler: sessionStarted(a)})
+		&mcp.ServerOptions{Instructions: instructions, Logger: opts.Logger, InitializedHandler: sessionStarted(a), Capabilities: caps})
 	// recoverPanics comes first, so that it also covers actAs.
 	s.AddReceivingMiddleware(recoverPanics(opts.Logger), actAs(a))
 	t := &tools{app: a, pretty: opts.PrettyJSON, log: opts.Logger}
@@ -346,6 +349,7 @@ func NewServer(opts Options) *mcp.Server {
 			URI: GuideURI, MIMEType: "text/markdown", Text: guide(ctx, a, nil),
 		}}}, nil
 	})
+	registerSkills(s, companion)
 	return s
 }
 

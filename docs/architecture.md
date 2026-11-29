@@ -95,7 +95,8 @@ bundle update existing items instead of duplicating them.
 | `internal/secrets` | Encryption of stored credentials (AES-256-GCM) and key management |
 | `internal/app` | Application services: the transport-independent use cases built from the packages above |
 | `internal/httpapi` | REST adapter: routing, handlers, request/response encoding |
-| `internal/mcpserver` | MCP adapter: tool, prompt and resource definitions |
+| `internal/mcpserver` | MCP adapter: tool, prompt and resource definitions, and the companion skill over the skills extension |
+| `skills` | Embeds the companion skill folders, which `mcpserver` serves |
 | `internal/webui` | Serves the embedded web UI with fallback to `index.html` for client-side routes |
 
 Dependencies point inward: `httpapi` and `mcpserver` depend only on `app`,

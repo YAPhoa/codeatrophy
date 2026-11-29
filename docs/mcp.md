@@ -355,6 +355,24 @@ keep solutions out of the conversation unless you ask to see them.
 It is optional — everything works over MCP without it — and it is an ordinary
 Agent Skill: a folder with a `SKILL.md`.
 
+The server serves it through the MCP skills extension
+(`io.modelcontextprotocol/skills`, SEP-2640), which it declares under
+`capabilities.extensions`. A client that supports the extension finds the
+skill on connecting and needs nothing installed, and the skill it loads is
+always the one of the server's version:
+
+- Each file of the skill is a resource: `skill://codeatrophy/SKILL.md`,
+  and `skill://codeatrophy/references/…` for the files beside it, read
+  with `resources/read` as `text/markdown`.
+- `skills/list` returns the skill with its frontmatter and the SHA-256
+  digest and size of each file; `skills/get` takes the `uri` of its
+  `SKILL.md` and returns the same entry, and an unknown `uri` is an
+  invalid-params error (-32602).
+- `resources/directory/read`, which the extension leaves optional, is not
+  served.
+
+For a client without the extension, install the folder by hand:
+
 ```sh
 # Claude Code, for your user account
 mkdir -p ~/.claude/skills && cp -r skills/codeatrophy ~/.claude/skills/
