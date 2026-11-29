@@ -26,15 +26,18 @@ CGO         ?= 0
 ifneq ($(shell command -v go 2>/dev/null),)
 GO_RUN      :=
 GO_PREREQ   :=
+# The gofmt of the toolchain go runs, which go.mod may have it download:
+# another gofmt on the PATH can format the same code differently.
+GOFMT       := $(shell go env GOROOT)/bin/gofmt
 else
 GO_RUN      := docker run --rm -i $(DOCKER_USER) $(GO_DOCKER_FLAGS) -v "$(CURDIR)":/src -w /src \
                -v codeatrophy-gomod:/cache/mod -v codeatrophy-gocache:/cache/build \
                -e GOMODCACHE=/cache/mod -e GOCACHE=/cache/build -e HOME=/tmp -e GOFLAGS=-buildvcs=false \
                -e GOTOOLCHAIN=local -e CGO_ENABLED=$(CGO) $(GO_IMAGE)
 GO_PREREQ   := docker-go-cache
+GOFMT       := $(GO_RUN) gofmt
 endif
 GO    := $(GO_RUN) go
-GOFMT := $(GO_RUN) gofmt
 
 ifneq ($(shell command -v npm 2>/dev/null),)
 NPM         := cd web && npm
